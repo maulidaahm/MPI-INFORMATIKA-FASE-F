@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPI Informatika SMA - Sistem Komputer</title>
+<style>
+:root{
+  --bg:#eef3f8;--navy:#12345b;--blue:#1e73be;--sky:#eaf4ff;
+  --yellow:#f6b23c;--text:#1d2b3a;--muted:#617083;--white:#fff;
+  --green:#2ba66a;--red:#d95c5c;--line:#d8e2ee;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px}
+.header{background:var(--white);border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);box-shadow:0 8px 24px rgba(18,52,91,.08);margin-bottom:18px}
+.logo{display:flex;gap:14px;align-items:center}
+.logoBox{width:52px;height:52px;border-radius:14px;background:var(--blue);display:grid;place-items:center;color:white;font-size:28px}
+.logo h1{margin:0;font-size:23px;color:var(--navy)}
+.logo p{margin:4px 0 0;color:var(--muted)}
+.badge{background:var(--sky);color:var(--blue);padding:10px 14px;border-radius:999px;font-weight:bold}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:18px}
+.side{background:var(--white);border-radius:18px;padding:14px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(18,52,91,.08)}
+.menuBtn{width:100%;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:13px;padding:12px;margin:6px 0;text-align:left;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:10px}
+.menuBtn:hover,.menuBtn.active{background:var(--navy);color:white;border-color:var(--navy)}
+.icon{width:32px;height:32px;border-radius:10px;background:var(--sky);display:grid;place-items:center;color:var(--blue)}
+.menuBtn.active .icon{background:rgba(255,255,255,.16);color:white}
+.content{background:var(--white);border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(18,52,91,.08);overflow:hidden}
+.slide{display:none;min-height:560px;padding:36px}
+.slide.active{display:block}
+.kicker{display:inline-block;color:var(--navy);font-weight:bold;letter-spacing:4px;font-size:13px;text-transform:uppercase;border-left:6px solid var(--yellow);padding-left:10px;margin-bottom:12px}
+h2{font-size:42px;line-height:1.08;margin:8px 0 12px;color:var(--navy)}
+.lead{font-size:18px;line-height:1.7;color:#31445b;max-width:780px}
+.cover{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.illustration{background:#f7fbff;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.device{height:245px;border-radius:18px;background:linear-gradient(180deg,#dcecff,#b7d7f5);border:8px solid #22344d;position:relative;margin:0 auto 14px;max-width:360px}
+.device:before{content:"SISTEM KOMPUTER";position:absolute;top:45%;left:0;right:0;font-weight:bold;color:#12345b;font-size:22px}
+.cpu{width:115px;height:155px;background:#21344d;border-radius:12px;margin:0 auto;color:white;display:grid;place-items:center}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.flow div,.card{border:1px solid var(--line);background:#fbfdff;border-radius:15px;padding:18px;line-height:1.6}
+.flow b,.card h3{color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.num{width:36px;height:36px;border-radius:10px;background:var(--yellow);display:grid;place-items:center;font-weight:bold;color:#17385e;margin-bottom:10px}
+.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#edf6ff;border:1px solid #cfe5ff;margin:4px;color:#28537f;font-weight:bold}
+.videoBox{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.videoBox iframe{width:100%;height:100%;border:0}
+.quiz label{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#fbfdff}
+.quiz label:hover{background:#edf6ff}
+.result{display:none;margin-top:14px;border-radius:12px;padding:14px;font-weight:bold;background:#eaf8f0;color:#176940;border:1px solid #bce7cf}
+.navBottom{display:flex;gap:10px;justify-content:space-between;padding:16px;background:#f8fbff;border-top:1px solid var(--line)}
+button.action{border:0;border-radius:12px;background:var(--blue);color:white;font-weight:bold;padding:12px 20px;cursor:pointer}
+button.action:hover{background:var(--navy)}
+button.action:disabled{opacity:.4;cursor:not-allowed}
+.finish{background:var(--red)!important}
+.progress{height:8px;background:#e6edf5}.bar{height:100%;width:0;background:var(--yellow)}
+.note{margin-top:16px;padding:14px;background:#fff7e8;border-left:5px solid var(--yellow);border-radius:10px;line-height:1.6}
+@media(max-width:850px){
+  .layout,.cover{grid-template-columns:1fr}.slide{padding:24px}.side{position:static}.menuBtn{font-size:14px}
+  h2{font-size:32px}.header{display:block}.badge{display:inline-block;margin-top:12px}.flow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="logo">
+      <div class="logoBox">⌨</div>
+      <div>
+        <h1>MPI Informatika SMA</h1>
+        <p>Media Pembelajaran Interaktif - Sistem Komputer</p>
+      </div>
+    </div>
+    <div class="badge">Kelas X SMA / Semester 1</div>
+  </div>
+
+  <div class="layout">
+    <aside class="side" id="sideMenu"></aside>
+
+    <main class="content">
+      <section class="slide active" id="s0">
+        <div class="cover">
+          <div>
+            <span class="kicker">Cover</span>
+            <h2>Sistem Komputer</h2>
+            <p class="lead">Media pembelajaran ini membantu siswa memahami komponen sistem komputer, cara kerja komputer, serta hubungan antara hardware, software, brainware, dan data.</p>
+            <p><b>Mata Pelajaran:</b> Informatika<br><b>Kelas:</b> X SMA<br><b>Topik:</b> Sistem Komputer</p>
+            <button class="action" onclick="go(1)">Mulai Belajar</button>
+          </div>
+          <div class="illustration">
+            <div class="device"></div>
+            <div class="cpu">CPU</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="s1">
+        <span class="kicker">Halaman Menu</span>
+        <h2>Menu Utama</h2>
+        <p class="lead">Silakan pilih bagian pembelajaran melalui menu di sebelah kiri. MPI ini terdiri dari komponen utama sesuai instruksi tugas.</p>
+        <div class="grid">
+          <div class="card"><div class="num">1</div><h3>Panduan</h3><p>Petunjuk penggunaan dan tombol navigasi.</p></div>
+          <div class="card"><div class="num">2</div><h3>Tujuan</h3><p>Capaian dan indikator pembelajaran.</p></div>
+          <div class="card"><div class="num">3</div><h3>Materi</h3><p>Materi sistem komputer dalam beberapa slide.</p></div>
+          <div class="card"><div class="num">4</div><h3>Video</h3><p>Video pembelajaran pendukung.</p></div>
+          <div class="card"><div class="num">5</div><h3>Kuis</h3><p>Soal pilihan ganda interaktif.</p></div>
+          <div class="card"><div class="num">6</div><h3>Referensi</h3><p>Daftar sumber rujukan.</p></div>
+        </div>
+      </section>
+
+      <section class="slide" id="s2">
+        <span class="kicker">Panduan</span>
+        <h2>Petunjuk Penggunaan MPI</h2>
+        <div class="grid">
+          <div class="card"><h3>1. Tombol Mulai</h3><p>Digunakan untuk masuk dari halaman cover ke halaman pembelajaran.</p></div>
+          <div class="card"><h3>2. Tombol Menu</h3><p>Digunakan untuk kembali ke halaman menu utama.</p></div>
+          <div class="card"><h3>3. Tombol Sebelumnya & Selanjutnya</h3><p>Digunakan untuk berpindah halaman secara berurutan.</p></div>
+          <div class="card"><h3>4. Tombol Selesai</h3><p>Digunakan untuk mengakhiri pembelajaran dan kembali ke cover.</p></div>
+        </div>
+        <div class="note">Pelajari materi terlebih dahulu, tonton video, kemudian kerjakan kuis untuk mengukur pemahaman.</div>
+      </section>
+
+      <section class="slide" id="s3">
+        <span class="kicker">Tujuan Pembelajaran</span>
+        <h2>Capaian dan Indikator</h2>
+        <div class="card">
+          <h3>Setelah mempelajari materi ini, siswa mampu:</h3>
+          <ul class="lead">
+            <li>Menjelaskan pengertian sistem komputer.</li>
+            <li>Membedakan hardware, software, brainware, dan data.</li>
+            <li>Menjelaskan alur kerja input, process, output, dan storage.</li>
+            <li>Memberikan contoh penerapan sistem komputer dalam kehidupan sehari-hari.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide" id="s4">
+        <span class="kicker">Materi 1</span>
+        <h2>Pengertian Sistem Komputer</h2>
+        <p class="lead">Sistem komputer adalah kumpulan komponen yang saling berhubungan untuk menerima data, mengolah data, menyimpan data, dan menghasilkan informasi.</p>
+        <div class="flow">
+          <div><b>Input</b><br>Data masuk melalui perangkat masukan.</div>
+          <div><b>Process</b><br>Data diolah oleh CPU dan memori.</div>
+          <div><b>Output</b><br>Informasi ditampilkan kepada pengguna.</div>
+          <div><b>Storage</b><br>Data dapat disimpan untuk digunakan kembali.</div>
+        </div>
+      </section>
+
+      <section class="slide" id="s5">
+        <span class="kicker">Materi 2</span>
+        <h2>Komponen Sistem Komputer</h2>
+        <div class="grid">
+          <div class="card"><h3>Hardware</h3><p>Perangkat keras komputer yang dapat dilihat dan disentuh.</p><span class="pill">Monitor</span><span class="pill">Keyboard</span><span class="pill">Mouse</span><span class="pill">CPU</span></div>
+          <div class="card"><h3>Software</h3><p>Program yang mengatur kerja komputer dan membantu pengguna menyelesaikan tugas.</p><span class="pill">Windows</span><span class="pill">Linux</span><span class="pill">Browser</span><span class="pill">Office</span></div>
+          <div class="card"><h3>Brainware</h3><p>Manusia yang menggunakan, mengelola, dan mengoperasikan komputer.</p><span class="pill">Siswa</span><span class="pill">Guru</span><span class="pill">Admin</span><span class="pill">Programmer</span></div>
+          <div class="card"><h3>Data</h3><p>Bahan mentah yang diproses komputer menjadi informasi.</p><span class="pill">Teks</span><span class="pill">Angka</span><span class="pill">Gambar</span><span class="pill">Suara</span></div>
+        </div>
+      </section>
+
+      <section class="slide" id="s6">
+        <span class="kicker">Materi 3</span>
+        <h2>Cara Kerja Sistem Komputer</h2>
+        <p class="lead">Contoh sederhana: siswa mengetik tugas menggunakan keyboard. Data diproses oleh CPU, hasilnya terlihat di monitor, lalu file disimpan di SSD atau cloud.</p>
+        <div class="grid">
+          <div class="card"><div class="num">1</div><h3>Keyboard</h3><p>Siswa memasukkan data berupa teks.</p></div>
+          <div class="card"><div class="num">2</div><h3>CPU & RAM</h3><p>Komputer memproses data dan menjalankan aplikasi.</p></div>
+          <div class="card"><div class="num">3</div><h3>Monitor</h3><p>Hasil pengolahan ditampilkan di layar.</p></div>
+          <div class="card"><div class="num">4</div><h3>SSD / Cloud</h3><p>File disimpan agar dapat dibuka kembali.</p></div>
+        </div>
+      </section>
+
+      <section class="slide" id="s7">
+        <span class="kicker">Video</span>
+        <h2>Video Pembelajaran</h2>
+        <p class="lead">Video berikut membantu memahami materi sistem komputer. Video berasal dari YouTube sehingga ukuran file HTML tetap kecil.</p>
+        <div class="videoBox">
+          <iframe src="https://youtu.be/M2u5v6xRcTQ?si=rqZjun9P5LOkB_Nl" title="Video Pembelajaran Informatika" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <section class="slide" id="s8">
+        <span class="kicker">Kuis</span>
+        <h2>Kuis Interaktif</h2>
+        <div class="card quiz">
+          <p><b>1. Perangkat keras komputer disebut...</b></p>
+          <label><input type="radio" name="q1" value="a"> Hardware</label>
+          <label><input type="radio" name="q1" value="b"> Software</label>
+          <label><input type="radio" name="q1" value="c"> Brainware</label>
+
+          <p><b>2. CPU memiliki fungsi utama untuk...</b></p>
+          <label><input type="radio" name="q2" value="a"> Mengolah data</label>
+          <label><input type="radio" name="q2" value="b"> Mencetak kertas</label>
+          <label><input type="radio" name="q2" value="c"> Menyimpan air</label>
+
+          <p><b>3. Manusia yang menggunakan komputer disebut...</b></p>
+          <label><input type="radio" name="q3" value="a"> Brainware</label>
+          <label><input type="radio" name="q3" value="b"> Monitor</label>
+          <label><input type="radio" name="q3" value="c"> Processor</label>
+
+          <p><b>4. Tahapan kerja komputer yang benar adalah...</b></p>
+          <label><input type="radio" name="q4" value="a"> Input - Process - Output - Storage</label>
+          <label><input type="radio" name="q4" value="b"> Output - Input - Storage - Process</label>
+          <label><input type="radio" name="q4" value="c"> Storage - Output - Input - Process</label>
+
+          <button class="action" onclick="cekKuis()">Periksa Jawaban</button>
+          <div class="result" id="hasil"></div>
+        </div>
+      </section>
+
+      <section class="slide" id="s9">
+        <span class="kicker">Rangkuman</span>
+        <h2>Rangkuman</h2>
+        <div class="card">
+          <p class="lead">Sistem komputer terdiri dari hardware, software, brainware, dan data. Komputer bekerja melalui tahapan input, process, output, dan storage. Semua komponen saling berhubungan agar komputer dapat menghasilkan informasi yang bermanfaat.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s10">
+        <span class="kicker">Referensi</span>
+        <h2>Daftar Referensi</h2>
+        <div class="card">
+          <ul class="lead">
+            <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Buku Informatika SMA/MA Kelas X.</li>
+            <li>Materi Sistem Komputer, sumber belajar Informatika SMA.</li>
+            <li>Belajar.id sebagai sumber pembelajaran digital.</li>
+            <li>Video pembelajaran Informatika dari YouTube.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="navBottom">
+        <button class="action" id="prev" onclick="go(cur-1)">Sebelumnya</button>
+        <button class="action" onclick="go(1)">Menu</button>
+        <button class="action" id="next" onclick="go(cur+1)">Selanjutnya</button>
+        <button class="action finish" onclick="selesai()">Selesai</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const titles=[
+  "Cover","Halaman Menu","Panduan","Tujuan Pembelajaran","Materi 1","Materi 2",
+  "Materi 3","Video","Kuis","Rangkuman","Referensi"
+];
+const icons=["⌂","☷","?","✓","1","2","3","▶","✎","≡","↗"];
+let cur=0;
+const side=document.getElementById("sideMenu");
+titles.forEach((t,i)=>{
+  const b=document.createElement("button");
+  b.className="menuBtn";
+  b.innerHTML='<span class="icon">'+icons[i]+'</span><span>'+t+'</span>';
+  b.onclick=()=>go(i);
+  side.appendChild(b);
+});
+function go(n){
+  if(n<0)n=0;
+  if(n>=titles.length)n=titles.length-1;
+  cur=n;
+  document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+cur).classList.add("active");
+  document.querySelectorAll(".menuBtn").forEach((b,i)=>b.classList.toggle("active",i===cur));
+  document.getElementById("prev").disabled=cur===0;
+  document.getElementById("next").disabled=cur===titles.length-1;
+  document.getElementById("bar").style.width=((cur+1)/titles.length*100)+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function cekKuis(){
+  let nilai=0;
+  if(document.querySelector('input[name=q1]:checked')?.value==="a")nilai++;
+  if(document.querySelector('input[name=q2]:checked')?.value==="a")nilai++;
+  if(document.querySelector('input[name=q3]:checked')?.value==="a")nilai++;
+  if(document.querySelector('input[name=q4]:checked')?.value==="a")nilai++;
+  const skor=nilai*25;
+  const hasil=document.getElementById("hasil");
+  hasil.style.display="block";
+  hasil.innerHTML="Skor kamu: "+skor+"<br>"+(skor>=75?"Bagus! Kamu sudah memahami materi sistem komputer.":"Pelajari kembali materi, lalu coba kerjakan kuis lagi.");
+}
+function selesai(){
+  alert("Pembelajaran selesai. Terima kasih sudah belajar Informatika!");
+  go(0);
+}
+go(0);
+</script>
+</body>
+</html>
